@@ -1,0 +1,13 @@
+# Addendum J3X-A2 (training stability of the retinal-frame RoPE). scripts/run_a2.py and j3x/a2.py read it.
+# A cell = one CV training (configs/j3x.yaml recipe, unchanged) of one arm at one seed; fold = seed mod 5.
+# Outputs: outputs_a2/s<seed>/cv/dme/<model>_dinov3/lr<lr>/fold<k>/. The endpoint reads ONLY the training-loss history.
+backbone: dinov3
+out_root: outputs_a2
+groups:
+  primary:   {models: [M0, M1], lr: 3.0e-05, seeds: [5000, 5039]}            # seeds inclusive; n = 40 per arm
+  mechanism: {models: [M1-tmpl, M1-perm], lr: 3.0e-05, seeds: [5000, 5019]}   # n = 20 per arm, paired with primary seeds
+  stress:    {models: [M0, M1], lr: 1.0e-04, seeds: [6000, 6009]}            # n = 10 per arm (descriptive)
+rule:
+  collapse_ratio: 0.7          # last / first epoch training loss (definition fixed by amendment A1.2 before A2)
+  alpha: 0.05                  # one-sided Fisher exact, H1: collapse rate M0 > M1
+  min_diff: 0.10               # and rate(M0) - rate(M1) >= 0.10

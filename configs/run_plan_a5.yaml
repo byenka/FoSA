@@ -1,0 +1,10 @@
+# Addendum J3X-A5 (FoSA-D development). scripts/run_a5.py reads it. Recipe, folds, seeds and lr are those of A1 FoSA;
+# nothing is tuned. outputs/ (A1) and outputs_a4/ (A4) are never written.
+out_root: outputs_a5
+model: FoSA-D
+backbone: dinov3
+lr: 3.0e-05                     # configs/lr_selected.yaml FoSA_dinov3 (A1), not re-selected
+folds: [0, 1, 2, 3, 4]
+final_seeds: [2026, 2027, 2028]
+apply_items: data/external/j3x_items_a4.csv
+collapse_on: ce_loss            # A1.2 rule read on the DME cross-entropy component (the teacher BCE has a floor > 0)

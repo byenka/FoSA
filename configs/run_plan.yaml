@@ -1,0 +1,33 @@
+# Server run plan, addendum J3X-A1 §5. scripts/run_j3x.py reads it.
+# b1 = inner (learning-rate selection) -> select_lr -> premise -> null ; then the LAPTOP reads the B1 gate
+# b2 = cv (minus the premise cells) -> final -> rfmid ; refuses without prereg/GATE_B1_PASSED
+# Every stage except smoke refuses without prereg/LOCKED.
+
+lr_families:                 # one learning-rate selection per family (addendum §3); value = (model, backbone) of the cell
+  M0_dinov3: [M0, dinov3]
+  M0_eva02: [M0, eva02]
+  S1: [S1, dinov3]
+  S2: [S2, dinov3]
+  S3: [S3, dinov3]
+  S4: [S4-g, dinov3]
+  C1: [C1, dinov3]
+family_of:                   # which family's learning rate every trained model uses
+  dinov3: M0_dinov3          # every contract configuration on DINOv3 (FoSA gets no selection of its own)
+  eva02: M0_eva02
+  S1: S1
+  S2: S2
+  S3: S3
+  S4-g: S4
+  S4-z: S4
+  C1: C1
+inner: {fold: 1, train_folds_exclude: [0, 1]}   # train on folds 2-4, predict fold 1; fold 0 untouched
+premise: {models: [M0, FoSA], backbone: dinov3, folds: [0, 1]}
+null_runs: {reps: [0, 1, 2, 3, 4, 5, 6, 7], models: [M0, FoSA], backbone: dinov3}   # (the key `null` would parse as YAML null)
+cv:
+  dinov3: [M0, M0-z, M1, M12, M12-z, M12-r, M12-l, FoSA, FoSA-tmpl, FoSA-perm]
+  eva02: [M0, FoSA]
+  sota: [S1, S2, S3, S4-g, S4-z, C1]
+  folds: [0, 1, 2, 3, 4]
+final: {seeds: [2026, 2027, 2028], models: [M0, FoSA, S1, S2, S3, S4-z, C1]}
+rfmid: {seeds: [2026, 2027, 2028], models: [M0, FoSA]}
+lr_selected: configs/lr_selected.yaml

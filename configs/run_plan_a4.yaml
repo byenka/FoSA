@@ -1,0 +1,17 @@
+# Addendum J3X-A4 (external validation on FGADR and OEFI + comparator update). scripts/run_a4.py reads it.
+# New comparators are trained exactly like the A1 comparators (configs/j3x.yaml recipe, A1 folds, A1 lr rule) into
+# outputs_a4/train/ (the A1 tree outputs/ is never written). A1 final models are APPLIED (never retrained).
+out_root: outputs_a4
+new_comparators: [S5, S6]                      # S5 FLAIR (MedIA 2024/25), S6 EfficientNet-B0 (timm)
+inner: {fold: 1, train_folds_exclude: [0, 1]}  # the A1 lr rule: train folds 2-4, predict fold 1, max AUC T-pres, tie -> smaller lr
+folds: [0, 1, 2, 3, 4]
+final_seeds: [2026, 2027, 2028]
+apply_finals:                                  # A1 final cells (outputs/final/dme/<tag>/lr<lr>/seed<s>) applied to FGADR / OEFI
+  - FoSA_dinov3
+  - M0_dinov3
+  - S1
+  - S2
+  - S3
+  - S4-z
+  - C1
+items: data/external/j3x_items_a4.csv

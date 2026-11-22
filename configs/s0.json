@@ -1,0 +1,9 @@
+{
+ "s0": 1.3815906469365666,
+ "n": 1411,
+ "q25": 1.332645997051523,
+ "q75": 1.444894042158869,
+ "rule": "median over pool originals (lm_ok=1) of 512 / d_OF(1024 px)",
+ "source": "data/dme/a22f_items.csv",
+ "source_sha256": "2dbd6c69fcce52e010659605f593a583e91537982c5dc4debb5016a39221ccf8"
+}

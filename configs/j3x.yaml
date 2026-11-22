@@ -1,0 +1,28 @@
+# J3X recipe: ONE recipe for every arm and every comparator (kontrak §7, §8 F1).
+# Values marked [ADDENDUM] are locked in the first J3X addendum before any number exists; until then they are DEFAULTS.
+
+recipe:
+  epochs: 15                 # [ADDENDUM] same for every arm
+  batch_size: 16             # [DEFAULT]
+  lr: 1.0e-4                 # [ADDENDUM] chosen per model from lr_grid by the inner-validation mode, same budget for all
+  lr_grid: [3.0e-4, 1.0e-4, 3.0e-5]   # addendum J3X-A1 §3
+  lr_min: 1.0e-7
+  warmup_lr_init: 1.0e-7
+  layer_decay: 0.75          # [DEFAULT] timm param_groups_layer_decay; applied by timm CosineLRScheduler (test D-7)
+  weight_decay: 0.05         # [DEFAULT]
+  warmup_epochs: 1
+  label_smoothing: 0.05      # J1 / A22F
+  hflip: 0.5                 # J1 / A22F
+  rotation_deg: 7.0          # J1 / A22F
+  precision: bf16            # [DEFAULT] bf16 autocast where the GPU supports it
+  grad_checkpointing: true
+  num_workers: 8             # server; the laptop smoke uses 0
+  sampler: sqrt_inverse_frequency   # DME task (A22F)
+
+canet:
+  lambda: 0.25               # official CANet (messidor_scripts/train_fold.sh)
+
+rfmid:
+  # addendum J3X-A1 §2: counts from Table 1 of Mueller et al. (arXiv 2103.14660, training set 1920), never from the labels
+  conditions: [ARMD, CSR, ODC, ODP, DR, MH, TSLN, MHL, ERM, ODE]
+  families: {macula: [ARMD, CSR], disc: [ODC, ODP], diffuse: [DR, MH, TSLN], descriptive: [MHL, ERM, ODE]}
