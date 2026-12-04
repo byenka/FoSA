@@ -1,5 +1,3 @@
-"""Metrics (usulan3 section 6) and the paired cluster bootstrap."""
-
 from __future__ import annotations
 
 import numpy as np
