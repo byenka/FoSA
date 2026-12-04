@@ -1,14 +1,4 @@
-"""Addendum J3X-A2: does the retinal-frame RoPE stabilise DINOv3 fine-tuning? (laptop reader, read once)
 
-Primary question: under the locked A1 recipe (lr 3e-5), is the training-collapse rate of M0 (library grid RoPE) higher than
-that of M1 (retinal-frame RoPE)? M0 and M1 differ ONLY in the RoPE coordinates (same backbone, head, data, recipe).
-Endpoint per cell: collapse = last / first epoch training loss > 0.7 (the A1.2 definition, fixed before A2), from the
-training-loss history of the cell's DONE record only. No evaluation label and no prediction is read.
-Decision (configs/run_plan_a2.yaml `rule`): GO_stab = one-sided Fisher exact p < 0.05 AND rate(M0) - rate(M1) >= 0.10.
-Descriptive: Newcombe 95 % CI of the rate difference; the final/first loss ratio distributions (Mann-Whitney one-sided,
-Hodges-Lehmann shift); the mechanism arms M1-tmpl (frame conventions, no per-photo variation) and M1-perm (realistic
-coordinate variation, wrong anatomy) against M0 and M1 (Holm-adjusted Fisher p, no decision); the lr-1e-4 stress arms.
-"""
 from __future__ import annotations
 
 import glob
