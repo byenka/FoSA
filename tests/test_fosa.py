@@ -1,4 +1,3 @@
-"""Kontrak: E1, E2, E3, A6, A7, A8, I-1, I-5, I-6, I-7, I-9, I-10, I-11."""
 import pytest
 import torch
 
@@ -11,7 +10,7 @@ S0 = 1.38
 
 def make(config, bb="dinov3", size=224, seed=0):
     """Random weights. DINOv3 layer-scale starts at 1e-5, which would make attention (and so RoPE) invisible in the
-    output; the tests set it to 1 so that every RoPE property is actually exercised (found 2026-11-14)."""
+    output; the tests set it to 1 so that every RoPE property is actually exercised."""
     torch.manual_seed(seed)
     m = FoSA(config, bb, n_out=3, s0=S0, pretrained=False, size=size).eval()
     with torch.no_grad():
