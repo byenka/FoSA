@@ -1,6 +1,3 @@
-"""Premise J3X-P6: ring heads (differential and equivalence controls), a planted rare-lesion world in which a max-like ring
-pooling must beat the mean (positive control) and a null world (negative control), the decision rule calibration, and the
-reader guards."""
 import os
 import shutil
 import sys
