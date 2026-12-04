@@ -1,4 +1,4 @@
-"""Addendum J3X-A5 development gate (src/j3x/a5.py): decision boundaries, calibration of the gate by simulation (null:
+""" decision boundaries, calibration of the gate by simulation (null:
 GO <= 0.05; planted gain on FGADR with no harm elsewhere: GO >= 0.8), the readers on synthetic worlds, and the guards."""
 import csv
 import os
