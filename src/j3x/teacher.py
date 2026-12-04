@@ -1,4 +1,4 @@
-"""FoSA-D teacher (kontrak v0.7, addendum J3X-A5): the R0 detector chain as a TRAINING TARGET of the radial head, never as
+"""FoSA-D the R0 detector chain as a TRAINING TARGET of the radial head, never as
 an input. For one item, the J2 Hard_EX detections (centres moved with the item's copy matrix exactly as R0,
 scripts/r0_j2.item_points) give a label-free radial lesion profile in the item's own retinal frame:
 
@@ -15,7 +15,7 @@ import numpy as np
 
 from .heads import RADIAL_DELTA, RADIAL_K, RADIAL_SIGMA
 
-LAMBDA = 1.0          # fixed before any A5 number (addendum J3X-A5 §3); not tuned
+LAMBDA = 1.0         
 
 
 def radial_profile(points, scores, fovea, od, k: int = RADIAL_K, delta: float = RADIAL_DELTA,
