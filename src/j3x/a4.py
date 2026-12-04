@@ -1,12 +1,3 @@
-"""Addenda J3X-A4 (external validation + comparator update) and J3X-A3 (late fusion FoSA + R0): laptop readers, each
-read ONCE into its own summary. Both read only the A4 predictions (final models applied to FGADR / OEFI, never retrained),
-the R0 scores of the A4 sets and the label tables kept on the laptop.
-
-Scores of a DME probability vector p (as the A1 reader): s_pres = p1 + p2, s_loc = p2 / (p1 + p2), s_ref = p2.
-FGADR (mask-derived grade, scripts/fgadr_targets.py; photographs with valid landmarks only; bootstrap unit = image):
-  T-loc = grade 2 vs 1 among grade >= 1 (s_loc) | T-pres = grade >= 1 vs 0 (s_pres) | T-ref = grade 2 vs 0-1 (s_ref)
-OEFI (clinical binary DME, retina specialists; bootstrap unit = patient = first key of the file name): y = DME (s_ref).
-"""
 from __future__ import annotations
 
 import csv
