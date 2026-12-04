@@ -1,4 +1,4 @@
-"""Addendum J3X-L1 (pool leakage sensitivity): src/j3x/leak.py and the independent audit/audit_leak.py on a synthetic A1
+"""src/j3x/leak.py and the independent audit/audit_leak.py on a synthetic A1
 world with a PLANTED cross-fold leak."""
 import csv
 import json
