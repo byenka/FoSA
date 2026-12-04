@@ -2,7 +2,7 @@
 
 Every pooling reads the patch tokens T (B, N, D) only (never the prefix or the landmark tokens), except H-l, which reads
 the two landmark token outputs. The read-out is one Linear layer (no hidden layer) so that the contribution of each
-zone or radius stays readable. H-z reuses the J3 zone membership (`zovnet.frame.zone_membership`, A22F definition).
+zone or radius stays readable.
 """
 from __future__ import annotations
 
