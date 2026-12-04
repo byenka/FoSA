@@ -1,13 +1,10 @@
-"""Premise J3X-P6 (exploratory; addendum prereg/ADDENDUM_J3X-P6.md): does a max-like ring pooling recover localised lesion
-evidence that the MEAN ring pooling of head H-r dilutes? Heads are retrained on FROZEN token features of the A1 FoSA
-final models; the three arms differ ONLY in how the patch tokens of a ring are summarised.
-
+"""
   mean  R_k = sum_n b_nk T_n / sum_n b_nk                     (H-r exactly; control)
   amil  R_k = sum_n a_nk T_n,  a_.k = softmax_n( g(T_n) + log b_nk ),  g = gated attention (Ilse et al. 2018), shared
   lse   R_kd = (1 / beta) log sum_n w_nk exp(beta T_nd),  w_nk = b_nk / sum_n b_nk,  beta = exp(log_beta) learnt (init 1)
 
 b_nk = exp(-(rho_n - mu_k)^2 / (2 sigma^2)) with the H-r centres (heads.RADIAL_*); h = [mean_n T_n ; R_1 .. R_K] -> Linear.
-The global mean part and the read-out are identical across arms. This module never touches heads.py (kept as locked).
+The global mean part and the read-out are identical across arms.
 """
 from __future__ import annotations
 
