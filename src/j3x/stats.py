@@ -1,5 +1,4 @@
-"""Statistics of the J3X reading (addendum J3X-A1 §6). Kontrak §9.
-
+"""
 `boot_diff` and `boot_spec` are the J3 functions (results/a22_design/a22_core.py, used by A22 and A22F), unchanged in
 logic: paired percentile bootstrap over GROUPS (a photograph's copies and duplicate photographs travel together); replicates
 with a single class are skipped. Added here: the two-sided bootstrap p of a difference (for Holm), Holm's step-down
