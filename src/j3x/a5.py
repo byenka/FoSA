@@ -1,13 +1,3 @@
-"""Addendum J3X-A5, development gate of FoSA-D (exploratory: every set here was SEEN by A1 / A4). Decides only whether
-FoSA-D earns the fresh confirmatory test (A5 §5); it is never a claim of the paper.
-
-G1  FGADR T-loc   AUC(FoSA-D) - AUC(FoSA) >= G1_MIN and 95 % CI lower bound > 0   (A4 population, groups, exclusions)
-G2  OEFI gradable AUC(FoSA-D) - AUC(FoSA) point estimate >= -NI                    (no clear harm, A4 primary population)
-G3  pool CV T-loc AUC(FoSA-D) - AUC(FoSA) point estimate >= -NI                    (no clear harm; shift items, A1 CV preds)
-DEV GO = G1 and G2 and G3. Paired group bootstrap 2000 (j3x.stats.boot_diff, seed 0), as A1 / A4; CIs of G2 / G3 reported.
-G2 / G3 read the POINT estimate: a CI-based non-inferiority margin of 0.01 failed the calibration before the lock (a model
-EQUAL to FoSA failed it in most simulated worlds, because the CI half-widths are 0.013 to 0.026; tests/test_a5.py).
-"""
 from __future__ import annotations
 
 import glob
