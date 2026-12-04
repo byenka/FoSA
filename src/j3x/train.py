@@ -1,15 +1,4 @@
-"""J3X training and prediction, one cell per call. Kontrak: §7, §8 F1, A10, T-IO-1, T-IO-2, D-7.
-
-An edit of J3 `a22f_train.py` (stage F, run 2026-11-13). Kept: the training element is the PHOTOGRAPH and each access
-draws one of its copies (fair shift augmentation); sqrt-inverse-frequency sampler; label smoothing; J1 flip and
-rotation applied to pixels and landmarks; the last epoch predicts (no checkpoint selection); null runs permute labels
-within source strata with fold 0 held out; DONE provenance. Changed, as the contract requires:
-- the scheduler is timm's CosineLRScheduler, which applies each group's `lr_scale` (J3 lesson: torch LambdaLR ignored
-  it, so layer decay never applied); `optimizer_report` records the effective lr per group (test D-7);
-- bf16 autocast on GPUs that support it, no GradScaler;
-- scores are written at full precision (repr), never rounded (J3 lesson: rounding broke audit tolerances);
-- every model (FoSA configs and SOTA comparators) runs through the same loop, recipe and budget (F1).
-
+"""J3X training and prediction, 
 Modes (task dme): cv --fold K | inner --fold K --inner J | null --rep R | final --seed S | smoke
 Modes (task rfmid): rfval (train on RFMiD train, predict val) | final (train on train+val, predict test) | smoke
 """
