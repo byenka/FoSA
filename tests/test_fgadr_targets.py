@@ -1,5 +1,3 @@
-"""Addendum J3X-A4: FGADR mask-derived DME grades (scripts/fgadr_targets.py): controls and a differential test against the
-J3 A18 target function (ref_J3/code/scripts/a18_premise.py::mask_targets, the locked J3 definition)."""
 import importlib.util
 import os
 import sys
