@@ -1,4 +1,4 @@
-"""Reproduce the GEOMETRIC part of J1's preprocessing (retina_processor_FIXED.py, resize_and_crop):
+"""Reproduce the GEOMETRIC part of J1's preprocessing:
 threshold gray > THRESH -> bounding box of the largest component -> +MARGIN -> +SAFETY_PADDING ->
 centred square canvas -> resize to TARGET_SIZE.
 
