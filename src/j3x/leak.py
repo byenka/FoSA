@@ -1,9 +1,3 @@
-"""Addendum J3X-L1: sensitivity of the A1 reading to duplicates WITHIN the pool that sit in different CV folds.
-Implementation 1 of 2 (the second, independent one is audit/audit_leak.py). It reuses the locked A1 reader functions
-(j3x.reader.tables / contrast / specificity / decide_main / null_dev) with an ITEM FILTER, and recomputes every analysis
-twice: without exclusion (must reproduce results/j3x/summary.json exactly: a differential check of this code path) and
-with every item of every leak-affected photograph excluded. The A1 verdict is not changed (addendum L1 §4).
-"""
 from __future__ import annotations
 
 import csv
