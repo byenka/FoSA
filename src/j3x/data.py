@@ -1,12 +1,3 @@
-"""J3X data layer: item table, labels, landmark choice (measured / fold template / permuted), geometric augmentation of
-pixels AND landmarks, fair shift augmentation. Kontrak: §3, A3 (fallback), D-6, T-FB-1, T-FB-2.
-
-An edit of J3 `a22f_data.py` (stage F, tested and run). Kept identical: `by_photo`, `side`, `template_of`,
-`transform_point`, `transform_lm` (differential-tested against the J3 copy in third_party/a22f). Changed: no lesion
-features; the model reads landmarks as (fovea, od) pixel tensors of the resized input instead of zone weights; a
-landmark is also replaced by the template when it lies outside the 1024 frame or d_OF < 1e-6 (kontrak §3, A3);
-normalisation follows the backbone's pretrained config; targets may be an int (DME) or a float vector (RFMiD).
-"""
 from __future__ import annotations
 
 import csv
