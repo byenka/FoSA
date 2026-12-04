@@ -1,9 +1,3 @@
-"""Scores and metrics of kontrak A10 and §9 (laptop reading). Kontrak: A10, §9.
-
-Decision rules (GO/STOP, effect sizes, null calibration, number of bootstrap replicates) are NOT here: they belong to
-the locked addendum. This module only computes the contracted quantities, with library implementations (scikit-learn)
-where they exist; tests compare them with naive versions.
-"""
 from __future__ import annotations
 
 import numpy as np
