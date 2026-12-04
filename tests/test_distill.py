@@ -1,6 +1,3 @@
-"""FoSA-D (kontrak v0.7, addendum J3X-A5): teacher profile (differential vs a naive loop, invariance to the training
-augmentation with a negative control), shared pooling of the auxiliary read-out, gradient routing, data-layer target, and the
-teacher points against the R0 scores."""
 import math
 import os
 
