@@ -1,4 +1,3 @@
-"""Kontrak: §3, D-6, T-FB-1, T-FB-2, T-IO-2."""
 import math
 import os
 import sys
