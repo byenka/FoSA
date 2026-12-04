@@ -1,5 +1,3 @@
-"""Addenda J3X-A4 / J3X-A3 readers (src/j3x/a4.py) on synthetic worlds: planted effects are recovered, no effect gives no
-claim, read-once and lock guards, the contamination flag, and a simulation calibration of the A3 fusion rule."""
 import csv
 import json
 import os
