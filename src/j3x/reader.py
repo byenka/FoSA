@@ -1,9 +1,3 @@
-"""The locked J3X reader (addendum J3X-A1 §6-§8), laptop only. Kontrak §9, A10.
-
-gate(): stage B1 -> premise (futility) + null gate; writes prereg/GATE_B1.json always and prereg/GATE_B1_PASSED only on PASS.
-run():  stage B2 -> every decision of §6, ONCE (refuses without LOCKED and a passed gate, refuses when the summary exists).
-Labels are read here only: pool DME (CV), Messidor-2 adjudicated DME, RFMiD test, IDRiD test (descriptive).
-"""
 from __future__ import annotations
 
 import csv
