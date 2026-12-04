@@ -1,21 +1,3 @@
-"""Addendum J3X-A6: confirmatory test on SUSTech-SYSU (fresh: no J3X model, rule or design decision has seen it).
-prereg/ADDENDUM_J3X-A6.md. Read once by scripts/read_a6.py -> results/j3x_a6/summary.json (refuses without LOCKED_A6, twice).
-
-Labels: expert-geometry DME grades (scripts/sustech_targets.py; fovea and OD from the dataset's expert annotations, not
-VascX). Population: landmark-valid images (expert d_OF/DD in [1.8, 3.6]) not excluded by AUD-6. Bootstrap groups: images
-united by flagged su~su pairs of AUD-6 (union-find); SUSTech has no patient ids.
-
-Primary target T-ref: y = grade 2 (hard exudate within 1 DD of the fovea) vs grades 0-1, score s_ref = p2 (as Messidor-2 in
-A1 and OEFI in A4). Families (each decided by its own pre-specified rule):
-  F1  FoSA - M0                                            CI lower bound > 0
-  F2  FoSA - each of S1, S2, S3, S4-z, C1, S6               Holm over the 6 (p_holm < 0.05 and diff > 0)
-  F3  hybrid - FoSA and hybrid - R0                        both CI lower bounds > 0  (the A3 rule)
-  F4  hybrid - each of S1, S2, S3, S4-z, C1, S6               Holm over the 6
-S5 FLAIR pretrained on SUSTech-SYSU (FLAIR README, dataset 30): reported, flagged contaminated, outside every Holm family.
-hybrid = 0.5 rank(FoSA) + 0.5 rank(R0), ranks over the population before any target restriction (A3 fusion, unchanged).
-Secondary / descriptive: the same contrasts on T-loc (grade 2 vs 1, s_loc) and T-pres; margin sensitivity (unambiguous);
-the box-centre grade variant; all AUCs.
-"""
 from __future__ import annotations
 
 import csv
