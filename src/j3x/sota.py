@@ -1,8 +1,7 @@
-"""SOTA comparators (kontrak §8). Kontrak: S1, S2, S3, S4, C1, F2, F3.
-
+"""SOTA comparators 
 Every comparator is the published model, unchanged inside; only the task head is attached (F2). Weights come from
 local files under data/models/pretrained (F3). Every model takes (x, fovea, od) like FoSA so that one training loop
-serves all arms; models that ignore landmarks simply do not read them (S1, S2, S3, C1, S4-g).
+serves all arms
 
 S1 RETFound-MAE ViT-L/16 (Zhou et al., Nature 2023): timm VisionTransformer, global average pooling + fc_norm (the
    RETFound fine-tuning head), position embedding resampled to the input grid by timm.
