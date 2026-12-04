@@ -1,4 +1,4 @@
-"""Premise P5 (scripts/premise5.py): AUC differential against sklearn, rule calibration on synthetic nulls and planted
+""" AUC differential against sklearn, rule calibration on synthetic nulls and planted
 effects, read-once and lock guards."""
 import os
 import sys
