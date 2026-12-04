@@ -1,7 +1,5 @@
-"""Kontrak: §7, D-7, T-IO-1, §8 (comparators build and run through the same loop)."""
 import csv
 import os
-
 import numpy as np
 import pytest
 import torch
