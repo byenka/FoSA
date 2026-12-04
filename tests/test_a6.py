@@ -1,6 +1,3 @@
-"""Addendum J3X-A6 reader (src/j3x/a6.py) on synthetic SUSTech worlds: planted effects recovered, null worlds give no
-claim (calibration), AUC = sklearn, exclusions never enter, su~su duplicates share a bootstrap group, the hybrid ranks over
-the population, S5 outside every Holm family with its contamination flag, lock / read-once / completeness guards."""
 import csv
 import os
 import shutil
