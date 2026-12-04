@@ -1,5 +1,4 @@
-"""RoPE embeddings from free coordinates, built with the timm RoPE modules. Kontrak: A5 (DINOv3), A5b (EVA02).
-
+"""RoPE embeddings from free coordinates, built with the timm RoPE modules. 
 DINOv3: the library function `RotaryEmbeddingDinoV3._get_pos_embed_from_coords` takes (M, 2) coordinates in the
 library's normalised (row, col) domain; this module only reshapes. EVA02: `RotaryEmbeddingCat` builds its embedding from
 an integer grid scaled to the pretraining grid (ref_feat_shape); `cat_embed_from_coords` maps normalised coordinates to
