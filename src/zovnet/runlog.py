@@ -13,7 +13,6 @@ start_log
 progress
   * on a terminal: a tqdm bar (percent, count, rate, elapsed, ETA); the log file gets one line per 5 %;
   * not a terminal (nohup, redirected output): only the 5 % lines, so log files stay readable.
-ZOVNET_LOG_DIR overrides the log folder.
 """
 
 from __future__ import annotations
