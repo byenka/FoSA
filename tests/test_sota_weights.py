@@ -1,6 +1,4 @@
-"""Kontrak: §8 S1, S2, F3, I-8 (comparators load their released checkpoints exactly). Skipped where W0 is not done."""
 import os
-
 import pytest
 import torch
 
