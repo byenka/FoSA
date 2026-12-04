@@ -1,4 +1,3 @@
-"""Kontrak: A2, A3, A4, I-2, I-3, D-2."""
 import math
 
 import numpy as np
