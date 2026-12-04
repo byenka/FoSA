@@ -1,8 +1,3 @@
-"""The locked reader on SYNTHETIC worlds (addendum J3X-A1 §6-§8). Kontrak §9.
-- gate(): passes on a clean null world, fails on a leaking null, stops on futility;
-- run(): refuses without the gate / twice; recovers a planted location effect (GO) and stays STOP on a presence-only effect
-  and on an effect carried by wrong landmarks (attribution);
-- the rule's false-GO rate on null scores (calibration before the lock, §7)."""
 import csv
 import json
 import os
