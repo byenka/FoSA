@@ -1,4 +1,3 @@
-"""Kontrak: A10, §9 (differential tests against naive versions)."""
 import numpy as np
 
 from j3x.metrics import dme_metrics, dme_scores, grouped_bootstrap, logit_auc, sens_spec, task_targets
