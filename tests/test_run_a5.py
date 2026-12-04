@@ -1,5 +1,3 @@
-"""scripts/run_a5.py: cell list, the A1.2 collapse rule read on ce_loss (not on the total loss with the teacher term), and
-the archive-and-rerun path with a fake trainer."""
 import json
 import os
 import sys
