@@ -1,4 +1,3 @@
-"""Amendment J3X-A1.3: the descriptive sensitivity cells (scripts/sens_j3x.py) and the A1.2 rule applied to them."""
 import json
 import os
 import sys
