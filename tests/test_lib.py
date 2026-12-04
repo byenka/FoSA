@@ -1,4 +1,3 @@
-"""Kontrak: T-LIB-1, T-LIB-2, T-LIB-3, I-8."""
 import hashlib
 import json
 import os
